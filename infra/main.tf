@@ -104,6 +104,12 @@ resource "aws_instance" "console_host" {
   associate_public_ip_address = true
   user_data                   = file("${path.module}/user_data.sh")
 
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
+
   root_block_device {
     volume_size = 20
     volume_type = "gp3"
