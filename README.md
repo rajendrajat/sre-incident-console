@@ -31,6 +31,19 @@ Instead of switching between AWS Console, `nslookup`, `openssl`, `curl`, and spr
 
 ---
 
+## 🖥️ Live AWS Screenshots
+
+### 1. Overview Dashboard (EC2, SG Risks, Incidents & CloudWatch CPU)
+![Overview Dashboard](docs/overview-dashboard.png)
+
+### 2. AWS Inventory, SSM Online Status & Security Group Audit
+![AWS and SG Audit](docs/aws-sg-audit.png)
+
+### 3. Live 4-Layer DNS, TCP, SSL/TLS & HTTP Diagnostic Probe
+![DNS and TLS Probe](docs/dns-tls-probe.png)
+
+---
+
 ## 🏗️ Architecture
 
 The browser sends requests through the Vite / Nginx proxy (`/api`) to the Python FastAPI backend. FastAPI handles JWT authentication, reads and writes diagnostic & incident records in PostgreSQL, executes 4-layer network/TLS checks, and queries EC2, Security Groups, S3, SSM, and CloudWatch via `boto3`.
