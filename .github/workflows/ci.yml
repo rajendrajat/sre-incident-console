@@ -1,0 +1,47 @@
+name: Full-Stack CI & DevSecOps
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend-and-infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -r backend/requirements.txt
+          cd backend && python -m pytest -v
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          cd infra
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+
+  frontend-and-containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          cd frontend
+          npm ci
+          npm run build
+      - run: |
+          docker build -f docker/backend.Dockerfile -t sre-console-api:${{ github.sha }} ./backend
+          docker build -f docker/frontend.Dockerfile -t sre-console-ui:${{ github.sha }} .
+      - uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: sre-console-api:${{ github.sha }}
+          format: "table"
+          exit-code: "0"
+          ignore-unfixed: true
+          severity: "CRITICAL,HIGH"

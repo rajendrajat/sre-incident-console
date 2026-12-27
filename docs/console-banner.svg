@@ -1,0 +1,19 @@
+<svg width="1000" height="170" viewBox="0 0 1000 170" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="170" rx="14" fill="url(#bg)"/>
+  <circle cx="910" cy="40" r="95" fill="#38bdf8" opacity="0.1"/>
+  <rect x="42" y="34" width="68" height="5" rx="2.5" fill="url(#bar)"/>
+  <text x="42" y="82" fill="#ffffff" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="34" font-weight="700">NetOps &amp; SRE Incident Console</text>
+  <text x="42" y="114" fill="#cbd5e1" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="16">Full-Stack CloudOps Visibility · Security Group Auditor · 4-Layer TLS Probe · RCA Tracker</text>
+  <text x="42" y="142" fill="#7dd3fc" font-family="Consolas, monospace" font-size="13">React 19 + Vite  |  FastAPI  |  PostgreSQL 16  |  AWS boto3  |  Docker  |  Terraform  |  GitHub Actions</text>
+</svg>
